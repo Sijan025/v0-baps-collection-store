@@ -5,7 +5,7 @@ import { Search, Heart, ShoppingBag, User, Menu, X } from "lucide-react"
 import { useCart } from "@/components/cart-provider"
 import { useState } from "react"
 
-export function Navbar() {
+export function Navbar({ storeName }: { storeName: string }) {
   const { totalItems, openCart } = useCart()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -18,6 +18,7 @@ export function Navbar() {
             className="lg:hidden text-foreground/80 hover:text-foreground transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -37,9 +38,9 @@ export function Navbar() {
         {/* Center - Logo */}
         <div className="flex-shrink-0 w-1/3 text-center">
           <Link href="/" className="inline-block">
-            <h1 className="text-lg lg:text-xl font-bold tracking-[0.3em] text-foreground uppercase">
-              Bappss Store
-            </h1>
+            <span className="text-lg lg:text-xl font-bold tracking-[0.3em] text-foreground uppercase">
+              {storeName}
+            </span>
           </Link>
         </div>
 

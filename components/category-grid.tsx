@@ -1,8 +1,10 @@
 import Image from "next/image"
 import Link from "next/link"
-import { categories } from "@/lib/data"
+import type { Category } from "@/lib/types"
 
-export function CategoryGrid() {
+export function CategoryGrid({ categories }: { categories: Category[] }) {
+  if (categories.length === 0) return null
+
   return (
     <section className="mx-auto max-w-7xl px-6 py-20">
       <div className="text-center mb-12">
@@ -17,7 +19,7 @@ export function CategoryGrid() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {categories.map((category) => (
           <Link
-            key={category.slug}
+            key={category.id}
             href={`/?category=${category.slug}`}
             className="group relative aspect-square rounded-2xl overflow-hidden bg-secondary"
           >

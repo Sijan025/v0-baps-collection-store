@@ -2,7 +2,17 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-export function HeroSection() {
+interface HeroSectionProps {
+  eyebrow?: string
+  title?: string
+  subtitle?: string
+}
+
+export function HeroSection({
+  eyebrow = "New Season",
+  title = "Elevated Essentials",
+  subtitle = "For the modern wardrobe",
+}: HeroSectionProps) {
   return (
     <section className="relative h-screen w-full overflow-hidden">
       {/* Background Image */}
@@ -20,13 +30,13 @@ export function HeroSection() {
       {/* Content */}
       <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
         <p className="text-xs sm:text-sm tracking-[0.4em] uppercase text-foreground/70 mb-4">
-          New Season
+          {eyebrow}
         </p>
-        <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-foreground text-balance leading-tight">
-          Elevated Essentials
-        </h2>
+        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-foreground text-balance leading-tight">
+          {title}
+        </h1>
         <p className="text-lg sm:text-xl text-foreground/70 mt-4 max-w-md text-pretty">
-          For the modern wardrobe
+          {subtitle}
         </p>
         <Link
           href="#trending"
