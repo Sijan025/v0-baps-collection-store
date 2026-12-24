@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return { title: "Product Not Found" }
 
   return {
-    title: `${product.name} | BAPS COLLECTION`,
+    title: `${product.name} | Bappss Store`,
     description: product.description,
   }
 }

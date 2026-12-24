@@ -8,7 +8,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <h3 className="text-lg font-bold tracking-[0.3em] text-foreground uppercase mb-4">
-              Baps Collection
+              Bappss Store
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Elevated essentials for the modern wardrobe. Curated menswear designed for distinction.
@@ -110,7 +110,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Baps Collection. All rights reserved.
+            &copy; {new Date().getFullYear()} Bappss Store. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
