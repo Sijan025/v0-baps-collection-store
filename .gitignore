@@ -3,6 +3,10 @@ __v0_runtime_loader.js
 __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 
+# Temporary local verification files
+.v0-creds.json
+.v0-verify*
+
 # Common ignores
 node_modules/
 .next/
