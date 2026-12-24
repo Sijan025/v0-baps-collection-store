@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { CartProvider } from "@/components/cart-provider"
-import { Navbar } from "@/components/navbar"
-import { CartDrawer } from "@/components/cart-drawer"
-import { Footer } from "@/components/footer"
+import { getSettings, getStoreName } from "@/lib/data"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
-export const metadata: Metadata = {
-  title: "BAPS COLLECTION | Elevated Essentials for the Modern Wardrobe",
-  description:
-    "Discover premium men's fashion at Baps Collection. Shop curated suits, shirts, denim, and knitwear designed for the modern man.",
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings()
+  const storeName = getStoreName(settings)
+  const heroTitle = settings.hero_title || "Elevated Essentials"
+
+  return {
+    title: {
+      default: `${storeName} | ${heroTitle} for the Modern Wardrobe`,
+      template: `%s | ${storeName}`,
+    },
+    description:
+      settings.store_tagline ||
+      "Curated menswear designed for distinction. Shop suits, shirts, denim, and knitwear.",
+  }
 }
 
 export const viewport: Viewport = {
@@ -25,14 +32,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} bg-background`}>
       <body className="font-sans antialiased">
-        <CartProvider>
-          <Navbar />
-          <main>{children}</main>
-          <CartDrawer />
-          <Footer />
-        </CartProvider>
+        {children}
         <Analytics />
       </body>
     </html>

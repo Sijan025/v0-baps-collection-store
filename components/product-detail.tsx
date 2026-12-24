@@ -1,12 +1,20 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useState } from "react"
-import { Star, Heart, Ruler, ShieldCheck, Truck, RotateCcw } from "lucide-react"
+import { Star, Heart, Ruler, ShieldCheck, Truck, RotateCcw, ArrowRight } from "lucide-react"
 import { useCart } from "@/components/cart-provider"
-import type { Product } from "@/lib/data"
+import { ProductCard } from "@/components/product-card"
+import type { Product } from "@/lib/types"
+import { formatPrice } from "@/lib/format"
 
-export function ProductDetail({ product }: { product: Product }) {
+interface ProductDetailProps {
+  product: Product
+  related?: Product[]
+}
+
+export function ProductDetail({ product, related = [] }: ProductDetailProps) {
   const { addItem } = useCart()
   const [selectedSize, setSelectedSize] = useState("")
   const [selectedColor, setSelectedColor] = useState(product.colors[0].name)
@@ -83,7 +91,7 @@ export function ProductDetail({ product }: { product: Product }) {
             </div>
 
             {/* Price */}
-            <p className="text-2xl font-bold text-foreground mt-6">${product.price}</p>
+            <p className="text-2xl font-bold text-foreground mt-6">{formatPrice(product.price)}</p>
 
             {/* Description */}
             <p className="text-sm text-muted-foreground leading-relaxed mt-4">
@@ -167,7 +175,7 @@ export function ProductDetail({ product }: { product: Product }) {
             <div className="mt-8 flex flex-col gap-3">
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Truck className="h-4 w-4 flex-shrink-0" />
-                <span>Complimentary shipping on orders over $300</span>
+                <span>Complimentary shipping on orders over रू300</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <RotateCcw className="h-4 w-4 flex-shrink-0" />
@@ -193,6 +201,33 @@ export function ProductDetail({ product }: { product: Product }) {
             </div>
           </div>
         </div>
+
+        {related.length > 0 && (
+          <section className="mt-24 pt-16 border-t border-border">
+            <div className="flex items-end justify-between gap-6 mb-8">
+              <div>
+                <p className="text-xs tracking-[0.4em] uppercase text-muted-foreground mb-2">
+                  Complete the Look
+                </p>
+                <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground">
+                  More from {product.category}
+                </h2>
+              </div>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Shop all
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+              {related.map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   )

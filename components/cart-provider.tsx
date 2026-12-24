@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react"
-import type { Product } from "@/lib/data"
+import type { Product } from "@/lib/types"
 
 export interface CartItem {
   product: Product

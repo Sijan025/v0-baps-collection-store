@@ -1,6 +1,13 @@
 import Link from "next/link"
+import type { Category } from "@/lib/types"
 
-export function Footer() {
+interface FooterProps {
+  storeName: string
+  tagline: string
+  categories: Category[]
+}
+
+export function Footer({ storeName, tagline, categories }: FooterProps) {
   return (
     <footer className="bg-card border-t border-border">
       <div className="mx-auto max-w-7xl px-6 py-16">
@@ -8,10 +15,10 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <h3 className="text-lg font-bold tracking-[0.3em] text-foreground uppercase mb-4">
-              Baps Collection
+              {storeName}
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Elevated essentials for the modern wardrobe. Curated menswear designed for distinction.
+              {tagline || "Elevated essentials for the modern wardrobe."}
             </p>
           </div>
 
@@ -26,26 +33,16 @@ export function Footer() {
                   New Arrivals
                 </Link>
               </li>
-              <li>
-                <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Shirts
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Suits
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Denim
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Knitwear
-                </Link>
-              </li>
+              {categories.map((category) => (
+                <li key={category.id}>
+                  <Link
+                    href={`/?category=${category.slug}`}
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -91,7 +88,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Shipping & Returns
+                  Shipping &amp; Returns
                 </Link>
               </li>
               <li>
@@ -110,7 +107,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Baps Collection. All rights reserved.
+            &copy; {new Date().getFullYear()} {storeName}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">

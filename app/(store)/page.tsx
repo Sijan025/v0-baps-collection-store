@@ -3,13 +3,39 @@ import { CategoryGrid } from "@/components/category-grid"
 import { TrendingSection } from "@/components/trending-section"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { getCategories, getProducts, getSettings } from "@/lib/data"
 
-export default function HomePage() {
+interface HomePageProps {
+  searchParams: Promise<{ category?: string }>
+}
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const [{ category: categorySlug }, products, categories, settings] = await Promise.all([
+    searchParams,
+    getProducts(),
+    getCategories(),
+    getSettings(),
+  ])
+
+  const activeCategory = categories.find((category) => category.slug === categorySlug)
+  const visibleProducts = activeCategory
+    ? products.filter((product) => product.category === activeCategory.name)
+    : products
+
   return (
     <>
-      <HeroSection />
-      <CategoryGrid />
-      <TrendingSection />
+      <HeroSection
+        eyebrow={settings.hero_eyebrow}
+        title={settings.hero_title}
+        subtitle={settings.hero_subtitle}
+      />
+      <CategoryGrid categories={categories} />
+      <TrendingSection
+        products={visibleProducts}
+        eyebrow={activeCategory ? `Filtered by ${activeCategory.name}` : undefined}
+        title={activeCategory ? activeCategory.name : undefined}
+        clearHref={activeCategory ? "/" : undefined}
+      />
 
       {/* Editorial Banner */}
       <section className="mx-auto max-w-7xl px-6 pb-20">
@@ -17,13 +43,14 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5" />
           <div className="relative">
             <p className="text-xs tracking-[0.4em] uppercase text-muted-foreground mb-3">
-              The Edit
+              {settings.lookbook_eyebrow || "The Edit"}
             </p>
             <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-foreground text-balance">
-              Explore the Lookbook
+              {settings.lookbook_title || "Explore the Lookbook"}
             </h2>
             <p className="text-foreground/60 mt-4 max-w-md mx-auto text-pretty">
-              Magazine-style editorial featuring our latest collections. Get inspired and shop the looks.
+              {settings.lookbook_description ||
+                "Magazine-style editorial featuring our latest collections. Get inspired and shop the looks."}
             </p>
             <Link
               href="/lookbook"
